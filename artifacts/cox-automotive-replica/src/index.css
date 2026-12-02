@@ -72,9 +72,9 @@ img, video { display: block; max-width: 100%; }
 
 .header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--steel-silver); background: rgba(246,248,251,.94); backdrop-filter: blur(12px); transition: transform .25s ease; }
 .header-hidden { transform: translateY(-100%); }
-.nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.nav { min-height: 78px; display: flex; align-items: center; justify-content: center; gap: 20px; }
 .nav-left { display: flex; align-items: center; gap: 30px; }
-.nav-right { display: flex; align-items: center; gap: 20px; padding-right: 60px; }
+.nav-right { display: flex; align-items: center; gap: 20px; padding-right: 32px; }
 .logo-lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); }.footer .logo-lockup { justify-content: flex-start; margin-left: 0; padding-left: 0; }
 .brand-logo { display: block; width: 235px; height: auto; max-height: 68px; object-fit: contain; }
 .logo-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px 8px 8px 2px; background: var(--action-blue); color: var(--cloud); font-family: var(--display); font-size: 16px; font-weight: 700; transform: rotate(-7deg); }
