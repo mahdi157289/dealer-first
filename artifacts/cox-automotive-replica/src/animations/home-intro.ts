@@ -6,19 +6,19 @@ gsap.registerPlugin(ScrollTrigger);
 export function initHomeAnimations(scopedEl: HTMLElement): gsap.Context {
   const ctx = gsap.context(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      scopedEl.querySelectorAll('.problem-section, .proof-stats, .video-section, .why-dealers, .home-route-grid, .cta-band').forEach((s) => s.classList.add('is-in'));
+      scopedEl.querySelectorAll('.problem-section, .why-dealers, .home-route-grid, .cta-band').forEach((s) => s.classList.add('is-in'));
       return;
     }
 
     gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .fromTo('.hero-bg', { scale: 1.12 }, { scale: 1, transformOrigin: 'center center', duration: 2.4, ease: 'power2.out' }, 0)
-      .from('.hero-kicker', { y: 18, autoAlpha: 0, duration: 0.7 }, 0.15)
-      .from('h1', { y: 24, autoAlpha: 0, duration: 0.8 }, 0.24)
-      .from('.hero-intro', { y: 18, autoAlpha: 0, duration: 0.7 }, 0.33)
-      .from('.hero-actions', { y: 18, autoAlpha: 0, duration: 0.7 }, 0.42)
-      .from('.hero-trust', { y: 14, autoAlpha: 0, duration: 0.6 }, 0.51)
-      .from('.hero-proof', { y: 30, x: 12, autoAlpha: 0, duration: 0.85 }, 0.55)
-      .from('.hero-scroll', { autoAlpha: 0, duration: 0.5, ease: 'power2.out' }, 1.25);
+      .fromTo('.hero-bg', { scale: 1.12 }, { scale: 1, transformOrigin: 'center center', duration: 1.2, ease: 'power2.out' }, 0)
+      .from('.hero-kicker', { y: 18, autoAlpha: 0, duration: 0.35 }, 0.1)
+      .from('h1', { y: 24, autoAlpha: 0, duration: 0.4 }, 0.16)
+      .from('.hero-intro', { y: 18, autoAlpha: 0, duration: 0.35 }, 0.22)
+      .from('.hero-actions', { y: 18, autoAlpha: 0, duration: 0.35 }, 0.28)
+      .from('.hero-trust', { y: 14, autoAlpha: 0, duration: 0.3 }, 0.33)
+      .from('.hero-proof', { y: 30, x: 12, autoAlpha: 0, duration: 0.42 }, 0.38)
+      .from('.hero-scroll', { autoAlpha: 0, duration: 0.25, ease: 'power2.out' }, 1.1);
 
     gsap.to('.hero-inner', {
       yPercent: -18,
@@ -64,48 +64,6 @@ export function initHomeAnimations(scopedEl: HTMLElement): gsap.Context {
       .from('.problem-lead', { y: 22, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.32)
       .from('.problem-copy > p:not(.problem-lead)', { y: 18, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.4)
       .from('.problem-close', { y: 18, autoAlpha: 0, duration: 0.6, ease: 'power3.out', onComplete: clearProblemTransforms }, 0.48);
-
-    const clearProofTransforms = () => {
-      scopedEl.querySelectorAll<HTMLElement>('.proof-stats .eyebrow, .proof-stats .section-title, .proof-stats .section-copy, .proof-stats-grid > div').forEach((el) => {
-        gsap.set(el, { clearProps: 'transform,opacity,visibility' });
-      });
-    };
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: '.proof-stats',
-        start: 'top 72%',
-        once: true,
-        onEnter: () => scopedEl.querySelectorAll('.proof-stats').forEach((s) => s.classList.add('is-in')),
-      },
-    })
-      .from('.proof-stats .eyebrow', { y: 18, autoAlpha: 0, duration: 0.55, ease: 'power3.out' }, 0.1)
-      .from('.proof-stats .section-title', { y: 26, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.18)
-      .from('.proof-stats .section-copy', { y: 18, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.26)
-      .from('.proof-stats-grid > div', { y: 26, autoAlpha: 0, duration: 0.6, ease: 'power3.out', stagger: 0.09, onComplete: clearProofTransforms }, 0.32);
-
-    const clearVideoTransforms = () => {
-      scopedEl.querySelectorAll<HTMLElement>('.video-section .section-intro .eyebrow, .video-section .section-title, .video-section .section-copy, .video-section .intro-side .text-link, .video-frame, .video-caption, .video-notes .eyebrow, .video-notes h3, .video-notes p, .note-list li').forEach((el) => {
-        gsap.set(el, { clearProps: 'transform,opacity,visibility,clipPath' });
-      });
-    };
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: '.video-section',
-        start: 'top 72%',
-        once: true,
-        onEnter: () => scopedEl.querySelectorAll('.video-section').forEach((s) => s.classList.add('is-in')),
-      },
-    })
-      .from('.video-section .section-intro .eyebrow', { y: 18, autoAlpha: 0, duration: 0.55, ease: 'power3.out' }, 0.1)
-      .from('.video-section .section-title', { y: 26, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.18)
-      .from('.video-section .section-copy', { y: 18, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.26)
-      .from('.video-section .intro-side .text-link', { y: 14, autoAlpha: 0, duration: 0.5, ease: 'power3.out' }, 0.31)
-      .from('.video-frame', { clipPath: 'inset(0 100% 0 0)', duration: 1.1, ease: 'power4.inOut' }, 0.38)
-      .from('.video-caption', { y: 16, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.55)
-      .from('.video-notes .eyebrow', { y: 18, autoAlpha: 0, duration: 0.5, ease: 'power3.out' }, 0.55)
-      .from('.video-notes h3', { y: 22, autoAlpha: 0, duration: 0.6, ease: 'power3.out' }, 0.6)
-      .from('.video-notes p', { y: 16, autoAlpha: 0, duration: 0.55, ease: 'power3.out' }, 0.66)
-      .from('.note-list li', { y: 14, autoAlpha: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06, onComplete: clearVideoTransforms }, 0.68);
 
     const clearWhyTransforms = () => {
       scopedEl.querySelectorAll<HTMLElement>('.why-dealers .eyebrow, .why-dealers h2, .why-grid > div:nth-child(2) > p').forEach((el) => {
